@@ -10,7 +10,7 @@ import { img } from "./images";
 
 export const site = {
   name: "Trattorias",
-  url: "https://web-trattorias.web.app", // live site URL (Firebase Hosting)
+  url: "https://trattorias.in", // live site URL (Cloudflare Pages)
   // Common number used on the home page, contact page and footer.
   phone: "+91 97469 68992",
   // Dedicated call / WhatsApp number for each property.
