@@ -596,7 +596,7 @@ export const brands = [tranquil, restaurant, holiday];
    ================================================================ */
 export const home = {
   seo: {
-    title: "Trattorias Varkala — Cliff Restaurant, Homestay & B&B",
+    title: "Trattorias Varkala — Cliff Restaurant, Homestay & Tranquil",
     description:
       "Trattorias in Varkala, Kerala: sea-view cliff restaurant on North End Cliff, Holiday Homes near North Cliff & Tranquil B&B with pool near Odayam Beach.",
     keywords: [
