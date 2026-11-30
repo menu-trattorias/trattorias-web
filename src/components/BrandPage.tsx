@@ -3,20 +3,27 @@ import { PageShell } from "./PageShell";
 import { Amenities, Book, Cta, DishMenu, Gallery, Hero, Nearby, Process, Ratings, Showcase, Split, Stats, Why } from "./Sections";
 import { Faq } from "./Faq";
 import { site, waLink, type BrandPage, type Theme } from "@/data/content";
-import { breadcrumbSchema, businessSchema, faqSchema, graph } from "@/lib/seo";
+import { breadcrumbSchema, businessId, businessSchema, faqSchema, graph } from "@/lib/seo";
 
 /** Small label under the logo in the navbar on each property page. */
 const NAV_LABEL: Partial<Record<Theme, string>> = { restaurant: "Restaurant", tranquil: "Tranquil", holiday: "Homestay" };
 
+const OG_IMAGE: Partial<Record<Theme, string>> = {
+  tranquil: "/images/og/tranquil.jpg",
+  restaurant: "/images/og/restaurant.jpg",
+  holiday: "/images/og/holiday.jpg",
+};
+
 export function brandMetadata(b: BrandPage): Metadata {
-  const images = [{ url: b.hero.slides[0], alt: `${b.name} — ${b.tagline}, Varkala` }];
+  const ogImg = OG_IMAGE[b.theme] ?? "/images/og/home.jpg";
+  const images = [{ url: ogImg, width: 1200, height: 630, alt: `${b.name} — ${b.tagline}, Varkala` }];
   return {
     title: b.seo.title,
     description: b.seo.description,
     keywords: b.seo.keywords,
     alternates: { canonical: b.path },
     openGraph: { type: "website", siteName: "Trattorias Varkala", locale: "en_IN", title: b.seo.title, description: b.seo.description, url: b.path, images },
-    twitter: { card: "summary_large_image", title: b.seo.title, description: b.seo.description, images: [b.hero.slides[0]] },
+    twitter: { card: "summary_large_image", title: b.seo.title, description: b.seo.description, images: [ogImg] },
   };
 }
 
@@ -26,6 +33,16 @@ export function brandMetadata(b: BrandPage): Metadata {
  */
 export function BrandPageView({ b }: { b: BrandPage }) {
   const jsonLd = graph(
+    {
+      "@type": "WebPage",
+      "@id": `${site.url}${b.path}#webpage`,
+      url: `${site.url}${b.path}`,
+      name: b.seo.title,
+      description: b.seo.description,
+      keywords: b.seo.keywords.join(", "),
+      isPartOf: { "@id": `${site.url}/#website` },
+      about: { "@id": businessId(b) },
+    },
     businessSchema(b),
     faqSchema(b.faqs),
     breadcrumbSchema([

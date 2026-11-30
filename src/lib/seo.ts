@@ -23,12 +23,18 @@ export function siteGraph() {
         name: "Trattorias Varkala",
         alternateName: "Trattorias",
         url: site.url,
+        logo: `${site.url}/icon.png`,
+        image: `${site.url}/images/og/home.jpg`,
         telephone: site.phone,
         description:
           "Trattorias is a Varkala, Kerala hospitality group: a cliff-top restaurant on North End Cliff, Trattorias Holiday Homes near North Cliff and Trattorias Tranquil near Odayam Beach.",
         address: { "@type": "PostalAddress", addressLocality: "Varkala", addressRegion: "Kerala", addressCountry: "IN" },
         areaServed: "Varkala, Kerala, India",
-        contactPoint: { "@type": "ContactPoint", telephone: site.phone, contactType: "reservations", areaServed: "IN", availableLanguage: ["English", "Malayalam", "Hindi"] },
+        contactPoint: [
+          { "@type": "ContactPoint", telephone: site.phones.restaurant, contactType: "reservations", name: "Trattorias Restaurant Reservations", areaServed: "IN", availableLanguage: ["English", "Malayalam", "Hindi"] },
+          { "@type": "ContactPoint", telephone: site.phones.holiday, contactType: "reservations", name: "Trattorias Holiday Homes Bookings", areaServed: "IN", availableLanguage: ["English", "Malayalam", "Hindi"] },
+          { "@type": "ContactPoint", telephone: site.phones.tranquil, contactType: "reservations", name: "Trattorias Tranquil Bookings", areaServed: "IN", availableLanguage: ["English", "Malayalam", "Hindi"] },
+        ],
         subOrganization: brands.map((b) => ({ "@id": businessId(b) })),
       },
       {
@@ -66,7 +72,6 @@ export function businessSchema(b: BrandPage) {
     },
     hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${b.name}, ${b.address}`)}`,
     areaServed: "Varkala, Kerala",
-    keywords: b.seo.keywords.join(", "),
     parentOrganization: { "@id": orgId },
     amenityFeature: s.amenities.map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
     ...(s.sameAs.length && { sameAs: s.sameAs }),
@@ -85,6 +90,7 @@ export function businessSchema(b: BrandPage) {
     ...(isRestaurant && {
       servesCuisine: ["Italian", "Tibetan", "Thai", "Pan-Asian", "Japanese", "Continental", "Kerala seafood", "Indian"],
       acceptsReservations: true,
+      ...(b.showcase.cta?.href && { hasMenu: b.showcase.cta.href }),
     }),
   };
 }

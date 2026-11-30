@@ -111,13 +111,13 @@ export const tranquil: BrandPage = {
   phone: site.phones.tranquil,
   whatsapp: site.phones.tranquil,
   seo: {
-    title: "Trattorias Tranquil — Garden-View Stay near Odayam Beach, Varkala",
+    title: "Trattorias Tranquil — Stay Near Odayam Beach, Varkala",
     description:
-      "Trattorias Tranquil on Odayam Beach Road, Varkala: a recently renovated stay with air-conditioned queen rooms, private garden verandahs, an outdoor swimming pool, free Wi-Fi and parking — 4 minutes' walk to Odayam Beach. Book direct.",
+      "Trattorias Tranquil on Odayam Beach Road, Varkala: AC queen rooms, private garden verandahs, outdoor pool, free Wi-Fi & parking, 4 min to Odayam Beach.",
     keywords: [
-      "Trattorias Tranquil", "Tranquil Varkala", "homestay in Varkala", "bed and breakfast Varkala", "B&B near Odayam Beach",
+      "Trattorias Tranquil", "Tranquil Varkala", "Tranquil Odayam Beach", "homestay in Varkala", "bed and breakfast Varkala", "B&B near Odayam Beach",
       "Odayam Beach stay", "Varkala hotel with swimming pool", "Varkala homestay with pool", "garden stay Varkala",
-      "Varkala accommodation with free parking", "air conditioned rooms Varkala", "Odayam Beach Road hotel", "Varkala airport shuttle stay", "Varkala Kerala",
+      "Varkala accommodation with free parking", "air conditioned rooms Varkala", "Odayam Beach Road hotel", "Varkala airport shuttle stay", "quiet stay Varkala Kerala",
     ],
   },
   faqs: [
@@ -280,13 +280,13 @@ export const restaurant: BrandPage = {
   phone: site.phones.restaurant,
   whatsapp: site.phones.restaurant,
   seo: {
-    title: "Trattorias Restaurant — Sea-View Dining on Varkala Cliff",
+    title: "Trattorias Restaurant — Sea-View Dining, Varkala Cliff",
     description:
-      "Trattorias Restaurant on North End Cliff, Varkala: a multi-cuisine restaurant, cafe and cocktail bar serving Italian wood-fired pizza, Tibetan momos, Thai, Pan-Asian, sushi and fresh Kerala seafood with open-air Arabian Sea and sunset views. Open daily 8 AM – 11 PM.",
+      "Trattorias Restaurant on North End Cliff, Varkala: wood-fired pizza, momos, sushi, Thai & Kerala seafood with sunset sea views. Open daily 8 AM – 11 PM.",
     keywords: [
-      "Trattorias Restaurant", "restaurant in Varkala", "best restaurant Varkala", "Varkala cliff restaurant", "North Cliff Varkala restaurant",
+      "Trattorias Restaurant", "Trattorias Restaurant Varkala", "restaurant in Varkala", "best restaurant Varkala", "Varkala cliff restaurant", "North Cliff Varkala restaurant",
       "sea view restaurant Varkala", "sunset dinner Varkala", "Varkala seafood restaurant", "cafe in Varkala", "cocktail bar Varkala",
-      "Italian pizza Varkala", "momos Varkala", "multi cuisine restaurant Varkala", "Black Beach Varkala restaurant", "breakfast in Varkala",
+      "Italian pizza Varkala", "sushi in Varkala", "momos Varkala", "multi cuisine restaurant Varkala", "Black Beach Varkala restaurant", "breakfast in Varkala",
     ],
   },
   faqs: [
@@ -437,12 +437,12 @@ export const holiday: BrandPage = {
   phone: site.phones.holiday,
   whatsapp: site.phones.holiday,
   seo: {
-    title: "Trattorias Holiday Homes — Homestay Near North Cliff, Varkala",
+    title: "Trattorias Holiday Homes — Near North Cliff, Varkala",
     description:
-      "Trattorias Holiday Homes: a new 6-room homestay on Black Beach, Thiruvambadi Road, Varkala. Air-conditioned rooms with private bathrooms, 24-hour front desk, 5 minutes' walk from North Cliff. Rated 4.2 on MakeMyTrip.",
+      "Trattorias Holiday Homes on Black Beach, Thiruvambadi Rd, Varkala: 6 AC rooms with private baths, 24-hr front desk, 5-min walk from North Cliff.",
     keywords: [
       "Trattorias Holiday Homes", "Holiday Homes Varkala", "homestay near North Cliff Varkala", "Black Beach Varkala stay", "Varkala homestay",
-      "Thiruvambadi Road Varkala", "budget stay Varkala", "air conditioned homestay Varkala", "Varkala couples stay", "stay near Varkala Beach",
+      "Thiruvambadi Road Varkala", "budget stay Varkala", "air conditioned homestay Varkala", "Varkala couples stay", "group stay Varkala", "stay near Varkala Beach",
       "Varkala holiday home", "North Cliff Varkala accommodation", "new homestay Varkala",
     ],
   },
@@ -582,9 +582,9 @@ export const holiday: BrandPage = {
     whatsapp: site.phones.holiday,
   },
   info: [
-    { icon: "MapPin", label: "Address", value: "Black Beach, Thiruvambadi Road, Varkala 695141" },
-    { icon: "Clock", label: "Host response", value: "Within 6 hours" },
-    { icon: "ShieldCheck", label: "Support", value: "24-hour front desk" },
+    { icon: "MapPin", label: "Address", value: "Black Beach, Thiruvambadi Road, Varkala 695141", href: mapsLink("Trattorias Holiday Homes, Black Beach, Thiruvambadi Road, Varkala, Kerala 695141") },
+    { icon: "ShieldCheck", label: "Support", value: "24-hour front desk · Quick replies" },
+    { icon: "Phone", label: "Direct booking", value: site.phones.holiday, href: tel(site.phones.holiday) },
   ],
   cta: { eyebrow: "Plan your stay", title: "Your Varkala Escape Awaits", sub: "A peaceful stay near North Cliff.", button: "Book Your Stay", image: img.holidayEveningGazebo },
 };
@@ -596,12 +596,12 @@ export const brands = [tranquil, restaurant, holiday];
    ================================================================ */
 export const home = {
   seo: {
-    title: "Trattorias Varkala — Cliff Restaurant, Homestay & B&B in Varkala, Kerala",
+    title: "Trattorias Varkala — Cliff Restaurant, Homestay & B&B",
     description:
-      "Trattorias in Varkala, Kerala: sea-view cliff restaurant & cafe on North End Cliff, Holiday Homes homestay near North Cliff, and Tranquil bed & breakfast with a pool near Odayam Beach. Eat, stay and unwind by the Arabian Sea.",
+      "Trattorias in Varkala, Kerala: sea-view cliff restaurant on North End Cliff, Holiday Homes near North Cliff & Tranquil B&B with pool near Odayam Beach.",
     keywords: [
-      "Trattorias Varkala", "Varkala restaurant", "Varkala homestay", "Varkala bed and breakfast", "where to stay in Varkala", "where to eat in Varkala",
-      "North Cliff Varkala", "Odayam Beach", "Black Beach Varkala", "Varkala Kerala hotels", "Varkala cliff dining", "Varkala sunset", "Varkala holiday stay",
+      "Trattorias Varkala", "Trattorias", "Varkala restaurant", "Varkala cliff restaurant", "Varkala homestay", "Varkala bed and breakfast", "where to stay in Varkala", "where to eat in Varkala",
+      "North Cliff Varkala", "Odayam Beach Varkala", "Black Beach Varkala", "Varkala Kerala hotels", "Varkala cliff dining", "Varkala sunset", "Varkala holiday stay",
     ],
   },
   faqs: [

@@ -215,8 +215,8 @@ export function Marquee({ images, reverse = false }: { images: { src: string; al
         transition={{ duration: images.length * 6, ease: "linear", repeat: Infinity }}
       >
         {doubled.map((im, i) => (
-          <div className="marquee-item" key={i}>
-            <img src={im.src} alt={im.alt} loading="lazy" />
+          <div className="marquee-item" key={i} aria-hidden={i >= images.length || undefined}>
+            <img src={im.src} alt={i >= images.length ? "" : im.alt} loading="lazy" />
           </div>
         ))}
       </motion.div>

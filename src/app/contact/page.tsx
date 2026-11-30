@@ -2,52 +2,60 @@ import type { Metadata } from "next";
 import { PageShell } from "@/components/PageShell";
 import { ContactView } from "@/components/ContactView";
 import { site, waLink } from "@/data/content";
+import { breadcrumbSchema, graph, orgId } from "@/lib/seo";
+
+const contactTitle = "Contact Trattorias Varkala — Bookings & Enquiries";
+const contactDesc =
+  `Contact Trattorias Varkala to book rooms at Tranquil or Holiday Homes, or reserve a cliff-top table. Call ${site.phone} or message us on WhatsApp.`;
+const contactKeywords = [
+  "contact Trattorias Varkala",
+  "Trattorias Varkala phone number",
+  "Trattorias Tranquil contact",
+  "Trattorias Holiday Homes contact",
+  "Trattorias Restaurant reservations",
+  "Varkala homestay direct booking",
+  "Varkala WhatsApp booking",
+];
 
 export const metadata: Metadata = {
-  title: "Contact Us & Direct Enquiries — Trattorias Varkala",
-  description:
-    `Get in touch with Trattorias Varkala for room reservations at Tranquil and Holiday Homes, cliff-top restaurant dining, or local travel advice. Connect directly on WhatsApp or call ${site.phone}.`,
-  keywords: ["contact Trattorias Varkala", "Varkala restaurant reservations", "book homestay Varkala", "Varkala WhatsApp booking", "Varkala hotel phone number"],
+  title: contactTitle,
+  description: contactDesc,
+  keywords: contactKeywords,
   alternates: { canonical: "/contact/" },
   openGraph: {
     type: "website",
     siteName: "Trattorias Varkala",
-    title: "Contact Us — Trattorias Varkala",
-    description:
-      "Get in touch with Trattorias Varkala. Reserve rooms, book cliff-top dinner tables, and connect directly on WhatsApp.",
-    url: `${site.url}/contact/`,
-    images: [{ url: "/images/restaurant/restaurant-hero.webp", alt: "Trattorias Varkala — contact for restaurant, Holiday Homes and Tranquil" }],
+    locale: "en_IN",
+    title: contactTitle,
+    description: contactDesc,
+    url: "/contact/",
+    images: [{ url: "/images/og/home.jpg", width: 1200, height: 630, alt: "Trattorias Varkala — contact for restaurant, Holiday Homes and Tranquil" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: contactTitle,
+    description: contactDesc,
+    images: ["/images/og/home.jpg"],
   },
 };
 
 export default function ContactPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    name: "Contact Trattorias Varkala",
-    url: `${site.url}/contact/`,
-    telephone: site.phone,
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Trattorias Varkala", item: site.url + "/" },
-        { "@type": "ListItem", position: 2, name: "Contact", item: `${site.url}/contact/` },
-      ],
+  const jsonLd = graph(
+    {
+      "@type": "ContactPage",
+      "@id": `${site.url}/contact/#webpage`,
+      name: contactTitle,
+      description: contactDesc,
+      keywords: contactKeywords.join(", "),
+      url: `${site.url}/contact/`,
+      isPartOf: { "@id": `${site.url}/#website` },
+      mainEntity: { "@id": orgId },
     },
-    mainEntity: {
-      "@type": "Organization",
-      "@id": `${site.url}/#organization`,
-      name: "Trattorias Varkala",
-      telephone: site.phone,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: site.address,
-        addressLocality: "Varkala",
-        addressRegion: "Kerala",
-        addressCountry: "IN",
-      },
-    },
-  };
+    breadcrumbSchema([
+      { name: "Trattorias Varkala", path: "/" },
+      { name: "Contact", path: "/contact/" },
+    ])
+  );
 
   return (
     <PageShell

@@ -1,11 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Icon } from "@/components/Icon";
 import { Reveal, SplitText } from "@/components/motion";
 import { WhatsAppLogo } from "@/components/Sections";
-import { site, tel, whatsapp, waLink } from "@/data/content";
+import { brands, mapsLink, site, tel, whatsapp, waLink } from "@/data/content";
 
 type PropertyKey = "tranquil" | "restaurant" | "holiday" | "general";
 
@@ -13,6 +14,7 @@ interface PropertyOption {
   key: PropertyKey;
   label: string;
   badge: string;
+  phone: string;
 }
 
 const propertyOptions: PropertyOption[] = [
@@ -20,23 +22,33 @@ const propertyOptions: PropertyOption[] = [
     key: "tranquil",
     label: "Trattorias Tranquil",
     badge: "Bed & Breakfast",
+    phone: site.phones.tranquil,
   },
   {
     key: "restaurant",
     label: "Trattorias Restaurant",
     badge: "Cliff-Top Dining",
+    phone: site.phones.restaurant,
   },
   {
     key: "holiday",
     label: "Trattorias Holiday Homes",
     badge: "Homestay",
+    phone: site.phones.holiday,
   },
   {
     key: "general",
     label: "General Enquiry",
     badge: "All Trattorias Places",
+    phone: site.phone,
   },
 ];
+
+const propertyHours: Record<string, string> = {
+  tranquil: "Check-in 1–8 PM · Check-out 11 AM–12 PM · 24/7 staff",
+  restaurant: "Open daily 8:00 AM – 11:00 PM",
+  holiday: "24-hour front desk · Host replies within 6 hrs",
+};
 
 export function ContactView() {
   const [property, setProperty] = useState<PropertyKey>("tranquil");
@@ -96,7 +108,7 @@ export function ContactView() {
       lines.push("I would like to inquire about availability and details.");
     }
 
-    const targetUrl = waLink(site.phone, lines.join("\n"));
+    const targetUrl = waLink(selectedOption.phone, lines.join("\n"));
     window.open(targetUrl, "_blank", "noopener,noreferrer");
   };
 
@@ -147,16 +159,14 @@ export function ContactView() {
                 </a>
 
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=Trattorias+Varkala+Kerala"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#map"
                   className="quick-card"
                 >
                   <div className="quick-card-icon">
                     <Icon name="MapPin" size={20} />
                   </div>
                   <div className="quick-card-text">
-                    <small>Location</small>
+                    <small>Locations</small>
                     <strong>Varkala, Kerala, India</strong>
                   </div>
                 </a>
@@ -321,12 +331,74 @@ export function ContactView() {
                   <div className="submit-note">
                     <Icon name="ShieldCheck" size={14} color="#2a9d8f" />
                     <span>
-                      Opens WhatsApp with your pre-filled details to <strong>{site.phone}</strong>.
+                      Opens WhatsApp with your pre-filled details to <strong>{selectedOption.phone}</strong>.
                     </span>
                   </div>
                 </div>
               </form>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Dedicated Property Locations & Direct Contacts (NAP) */}
+      <section className="section tint" id="map">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Direct Contacts &amp; Addresses</span>
+            <h2>Our Three Places in Varkala</h2>
+            <p>Reach each property directly by phone, WhatsApp, or open directions on Google Maps.</p>
+          </div>
+
+          <div className="nap-grid">
+            {brands.map((b) => {
+              const phoneNum = b.phone ?? site.phone;
+              const mapUrl = mapsLink(`${b.name}, ${b.address}`);
+              return (
+                <article key={b.theme} className="nap-card">
+                  <div className="nap-head">
+                    <span className="nap-badge">{b.tagline}</span>
+                    <h3>
+                      <Link href={b.path}>{b.name}</Link>
+                    </h3>
+                  </div>
+
+                  <ul className="nap-list">
+                    <li>
+                      <Icon name="MapPin" size={16} />
+                      <a href={mapUrl} target="_blank" rel="noopener noreferrer">
+                        {b.address}
+                      </a>
+                    </li>
+                    <li>
+                      <Icon name="Phone" size={16} />
+                      <a href={tel(phoneNum)}>{phoneNum}</a>
+                    </li>
+                    <li>
+                      <WhatsAppLogo size={16} />
+                      <a href={waLink(b.whatsapp, `Hello! I'd like to enquire about ${b.name}.`)} target="_blank" rel="noopener noreferrer">
+                        WhatsApp {b.name}
+                      </a>
+                    </li>
+                    {propertyHours[b.theme] && (
+                      <li>
+                        <Icon name="Clock" size={16} />
+                        <span>{propertyHours[b.theme]}</span>
+                      </li>
+                    )}
+                  </ul>
+
+                  <div className="nap-actions">
+                    <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="nap-link">
+                      View on Maps <Icon name="ArrowUpRight" size={14} />
+                    </a>
+                    <Link href={b.path} className="nap-link">
+                      Explore Place <Icon name="ArrowRight" size={14} />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

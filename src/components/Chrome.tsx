@@ -116,7 +116,7 @@ export function Footer({ phone = site.phone }: { phone?: string }) {
             <ul>
               <li><Link href="/tranquil/">Trattorias Tranquil</Link></li>
               <li><Link href="/restaurant/">Trattorias Restaurant</Link></li>
-              <li><Link href="/holiday-home/">Trattorias Holiday Home</Link></li>
+              <li><Link href="/holiday-home/">Trattorias Holiday Homes</Link></li>
             </ul>
           </div>
           <div>
@@ -141,8 +141,9 @@ export function Footer({ phone = site.phone }: { phone?: string }) {
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Trattorias Varkala. All rights reserved.</span>
           <div>
-            <a href="#">Terms of Service</a>
-            <a href="#">Privacy Policy</a>
+            <Link href="/contact/">Direct Enquiries</Link>
+            <Link href="/contact/#map">Locations</Link>
+            <a href="/sitemap.xml">Sitemap</a>
           </div>
         </div>
       </div>

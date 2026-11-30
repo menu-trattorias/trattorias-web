@@ -18,14 +18,14 @@ export const metadata: Metadata = {
     title: home.seo.title,
     description: home.seo.description,
     url: "/",
-    images: [{ url: img.restaurantHero, alt: "Trattorias Varkala — sea-view cliff restaurant, homestay and B&B in Varkala, Kerala" }],
+    images: [{ url: "/images/og/home.jpg", width: 1200, height: 630, alt: "Trattorias Varkala — sea-view cliff restaurant, homestay and B&B in Varkala, Kerala" }],
   },
-  twitter: { card: "summary_large_image", title: home.seo.title, description: home.seo.description, images: [img.restaurantHero] },
+  twitter: { card: "summary_large_image", title: home.seo.title, description: home.seo.description, images: ["/images/og/home.jpg"] },
 };
 
 export default function HomePage() {
   const jsonLd = graph(
-    { "@type": "WebPage", "@id": `${site.url}/#webpage`, url: site.url, name: home.seo.title, description: home.seo.description, isPartOf: { "@id": `${site.url}/#website` }, about: { "@id": `${site.url}/#organization` } },
+    { "@type": "WebPage", "@id": `${site.url}/#webpage`, url: site.url, name: home.seo.title, description: home.seo.description, keywords: home.seo.keywords.join(", "), isPartOf: { "@id": `${site.url}/#website` }, about: { "@id": `${site.url}/#organization` } },
     ...brands.map(businessSchema),
     faqSchema(home.faqs)
   );
