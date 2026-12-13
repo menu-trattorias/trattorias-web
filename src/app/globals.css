@@ -267,21 +267,37 @@ p {
 .logo {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   font-weight: 600;
   font-size: 18px;
 }
 
+.logo-mark {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-left: -6px;
+  transition: transform .3s ease;
+}
+
+.logo:hover .logo-mark {
+  transform: scale(1.04);
+}
+
 .logo-word {
-  font-family: var(--font-script), "Brush Script MT", cursive;
-  font-weight: 400;
-  font-size: 32px;
-  line-height: 1;
-  color: var(--accent);
+  display: block;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .logo small {
   display: block;
+  margin-top: 2px;
   font-size: 11px;
   font-weight: 400;
   color: var(--muted);
@@ -353,6 +369,29 @@ p {
   font-size: clamp(24px, 5.5vw, 34px);
   padding: 10px 0;
   display: block;
+}
+
+.mobile-menu a.mobile-menu-brand {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px 5px 8px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 18px;
+}
+
+.mobile-menu a.mobile-menu-brand img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.mobile-menu a.mobile-menu-brand .logo-word {
+  font-size: 18px;
 }
 
 .mobile-menu .close {
@@ -1347,6 +1386,25 @@ p {
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr 1fr;
   gap: 40px;
+}
+
+.footer-logo {
+  display: inline-block;
+  width: fit-content;
+  line-height: 0;
+  transition: transform .3s ease, opacity .25s ease;
+}
+
+.footer-logo:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+.footer-logo img {
+  width: 136px;
+  height: 136px;
+  object-fit: contain;
+  margin: -16px 0 -4px -16px;
 }
 
 .footer p {
@@ -3568,6 +3626,12 @@ p {
 
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+
+  .footer-logo img {
+    width: 120px;
+    height: 120px;
+    margin: -14px 0 -4px -14px;
   }
 
   .marquee-item {

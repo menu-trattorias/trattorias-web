@@ -18,10 +18,19 @@ const links = [
 export function Logo({ sub }: { sub?: string }) {
   return (
     <Link href="/" className="logo" aria-label="Trattorias home">
+      <img src="/logo.webp" alt="" className="logo-mark" width={44} height={44} aria-hidden="true" />
       <span>
         <span className="logo-word">Trattorias</span>
         {sub && <small>{sub}</small>}
       </span>
+    </Link>
+  );
+}
+
+export function FooterLogo() {
+  return (
+    <Link href="/" className="footer-logo" aria-label="Trattorias home">
+      <img src="/logo-footer.webp" alt="Trattorias" width={136} height={136} />
     </Link>
   );
 }
@@ -83,6 +92,10 @@ export function Navbar({ sub }: { sub?: string }) {
             exit={{ clipPath: "circle(0% at 95% 4%)" }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
+            <Link href="/" className="mobile-menu-brand" onClick={() => setOpen(false)} aria-label="Trattorias home">
+              <img src="/logo.webp" alt="" width={34} height={34} aria-hidden="true" />
+              <span className="logo-word">Trattorias</span>
+            </Link>
             <button className="close" aria-label="Close menu" onClick={() => setOpen(false)}>
               <Icon name="X" color="#000" />
             </button>
@@ -106,7 +119,7 @@ export function Footer({ phone = site.phone }: { phone?: string }) {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <Logo />
+            <FooterLogo />
             <p>
               Eat, stay and unwind in Varkala. A cliff-top restaurant and two stays near the beaches of Varkala, Kerala.
             </p>
