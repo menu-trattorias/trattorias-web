@@ -128,10 +128,10 @@ export function SplitText({
                   <motion.span
                     style={{ display: "inline-block" }}
                     variants={{
-                      hidden: { y: "110%", opacity: 0, rotate: 4 },
+                      hidden: immediate ? { y: "35%", opacity: 1, rotate: 0 } : { y: "110%", opacity: 0, rotate: 4 },
                       show: { y: "0%", opacity: 1, rotate: 0 },
                     }}
-                    transition={{ duration: 0.8, ease, delay: delay + idx * 0.06 }}
+                    transition={{ duration: immediate ? 0.55 : 0.8, ease, delay: delay + idx * (immediate ? 0.035 : 0.06) }}
                   >
                     {isAccent ? (
                       <span className="accent-word" style={{ color: "var(--accent)", fontWeight: 700 }}>

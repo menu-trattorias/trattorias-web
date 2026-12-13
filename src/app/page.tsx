@@ -33,8 +33,8 @@ export default function HomePage() {
   return (
     <PageShell theme="home" sub="Varkala · Kerala" jsonLd={jsonLd} waHref={waLink(site.phone, "Hello! I'd like to enquire about Trattorias Varkala.")}>
       <HomeHero
-        title="Eat, Stay & Unwind in Varkala"
-        sub="A cliff-top restaurant, a peaceful homestay near North Cliff and a garden-view stay by Odayam Beach — all in Varkala, Kerala."
+        title="Best *Stays* & Cliff Dining in Varkala"
+        sub="A sea-view cliff restaurant & restobar on North End Cliff, a budget-friendly homestay near North Cliff and a pool stay by Odayam Beach — all in Varkala, Kerala."
         cta="Explore Trattorias"
         ctaHref="#brands"
         cards={{
@@ -73,6 +73,38 @@ export default function HomePage() {
           { to: 13, label: "Guest rooms across two stays" },
           { to: 1100, suffix: "+", label: "Restaurant reviews" },
           { to: 4.2, decimals: 1, label: "Holiday Homes rating" },
+        ]}
+      />
+      <Showcase
+        id="guides"
+        eyebrow="Stay guides"
+        title="Compare *Varkala* Stays"
+        sub="Choosing between North Cliff, Black Beach and Odayam Beach? Explore our local Varkala stay guides."
+        items={[
+          {
+            title: "Best Stays in Varkala",
+            text: "Compare North Cliff & Black Beach stays vs Odayam Beach pool retreats across location, amenities and vibe.",
+            image: img.tranquilPool,
+            tag: "Area & Stay Guide",
+            href: "/best-stays-in-varkala/",
+            brand: "tranquil",
+          },
+          {
+            title: "Budget Stays in Varkala",
+            text: "Value AC homestays near North Cliff with private baths, shared kitchenettes and direct WhatsApp booking.",
+            image: img.holidayGreenDeluxeBalcony,
+            tag: "Value Guide",
+            href: "/budget-stays-in-varkala/",
+            brand: "holiday",
+          },
+          {
+            title: "Restaurant & Restobar on Varkala Cliff",
+            text: "Sea-facing sunset terrace, wood-fired pizza, Kerala seafood, sushi, momos and tropical cocktails daily 8 AM–11 PM.",
+            image: img.cliffTerraceSunset,
+            tag: "North End Cliff",
+            href: "/restaurant/",
+            brand: "restaurant",
+          },
         ]}
       />
       <MarqueeBand images={home.marquee} />

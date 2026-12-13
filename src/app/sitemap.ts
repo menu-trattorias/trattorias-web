@@ -4,7 +4,15 @@ import { site } from "@/data/content";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["/", "/tranquil/", "/restaurant/", "/holiday-home/", "/contact/"].map((p) => ({
+  return [
+    "/",
+    "/tranquil/",
+    "/restaurant/",
+    "/holiday-home/",
+    "/best-stays-in-varkala/",
+    "/budget-stays-in-varkala/",
+    "/contact/",
+  ].map((p) => ({
     url: site.url + p,
     lastModified: new Date(),
     changeFrequency: "monthly",

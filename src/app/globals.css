@@ -1556,6 +1556,7 @@ p {
   gap: 10px;
 }
 
+.dish h3,
 .dish h4 {
   font-size: 15px;
 }
@@ -1674,6 +1675,7 @@ p {
   color: var(--muted);
 }
 
+.amen-card h3,
 .amen-card h4 {
   font-size: 21px;
   font-weight: 500;
@@ -2307,6 +2309,7 @@ p {
   padding: 22px 24px 26px;
 }
 
+.step-body h3,
 .step-body h4 {
   font-size: 16px;
   line-height: 1.25;
@@ -2314,6 +2317,7 @@ p {
   transition: font-size .6s, color .5s;
 }
 
+.step-card.on .step-body h3,
 .step-card.on .step-body h4 {
   font-size: 26px;
   color: var(--ink);
@@ -2424,6 +2428,7 @@ p {
   z-index: 2;
 }
 
+.bento h3,
 .bento h4 {
   font-size: 20px;
   line-height: 1.2;
@@ -2575,7 +2580,9 @@ p {
   z-index: 1;
 }
 
+.b-wide-content h3,
 .b-wide-content h4,
+.b-wide h3,
 .b-wide h4 {
   font-size: clamp(20px, 1.8vw, 24px);
   font-weight: 600;
@@ -2710,6 +2717,7 @@ p {
   height: 14px;
 }
 
+.bento-grid.no-badge .b-wide h3,
 .bento-grid.no-badge .b-wide h4 {
   font-size: 20px;
   font-weight: 500;
@@ -2817,8 +2825,10 @@ p {
     align-items: flex-start;
   }
 
+  .b-wide h3,
   .b-wide h4,
   .b-wide p,
+  .bento-grid.no-badge .b-wide h3,
   .bento-grid.no-badge .b-wide h4,
   .bento-grid.no-badge .b-wide p {
     max-width: 100%;

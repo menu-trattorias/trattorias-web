@@ -10,6 +10,12 @@ import { img } from "@/data/images";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+function altFromSrc(src: string, fallback = "Trattorias Varkala") {
+  const file = src.split("/").pop()?.replace(/\.[^.]+$/, "").replace(/_converted$/, "").replace(/[-_]+/g, " ").trim();
+  if (!file) return fallback;
+  return `${file.charAt(0).toUpperCase()}${file.slice(1)} — Trattorias Varkala`;
+}
+
 /* ---------------- Shared bits ---------------- */
 export function Btn({ href, children, variant = "light", icon }: { href: string; children: React.ReactNode; variant?: "light" | "accent"; icon?: IconName }) {
   const isPhone = href.startsWith("tel:");
@@ -262,7 +268,7 @@ export function Why({ eyebrow, title, sub, items }: { eyebrow?: string; title: s
             <StaggerItem key={f.title} className="why-card">
               {f.image && (
                 <div className="why-img">
-                  <img src={f.image} alt={f.title} loading="lazy" />
+                  <img src={f.image} alt={`${f.title} — ${f.text}`} loading="lazy" />
                 </div>
               )}
               <motion.span className="icon-badge" whileHover={{ rotate: 20, scale: 1.1 }}>
@@ -356,7 +362,7 @@ export function Split({
               ))}
             </div>
             <div>
-              <h4>{f1.title}</h4>
+              <h3>{f1.title}</h3>
               <p>{f1.text}</p>
             </div>
           </Bento>
@@ -369,8 +375,8 @@ export function Split({
           )}
 
           <Bento p={p} k={k} from={{ x: 0, y: 0, r: 0, s: 0.62 }} start={0.02} className="b-img">
-            <motion.img src={image} alt={title.replace(/\*/g, "")} loading="lazy" style={{ scale: imgScale, y: imgY }} />
-            <span className="b-cap">{title}</span>
+            <motion.img src={image} alt={`${title.replace(/\*/g, "")} — Trattorias Varkala`} loading="lazy" style={{ scale: imgScale, y: imgY }} />
+            <h2 className="b-cap">{title}</h2>
           </Bento>
 
           <Bento p={p} k={k} from={hasBadge ? { x: -330, y: 150, r: 9, s: 0.55 } : { x: 280, y: -120, r: 7, s: 0.6 }} start={0.10} className="b-c">
@@ -378,7 +384,7 @@ export function Split({
               <Icon name={f2.icon} size={20} />
             </span>
             <div>
-              <h4>{f2.title}</h4>
+              <h3>{f2.title}</h3>
               <p>{f2.text}</p>
             </div>
           </Bento>
@@ -388,7 +394,7 @@ export function Split({
               <Icon name={f3.icon} size={20} />
             </span>
             <div>
-              <h4>{f3.title}</h4>
+              <h3>{f3.title}</h3>
               <p>{f3.text}</p>
             </div>
           </Bento>
@@ -397,7 +403,7 @@ export function Split({
             {hasBadge ? (
               <>
                 <div className="b-wide-content">
-                  <h4>{f4.title}</h4>
+                  <h3>{f4.title}</h3>
                   <p>{f4.text}</p>
                 </div>
                 <div className="b-orbit" aria-hidden>
@@ -418,7 +424,7 @@ export function Split({
                   </span>
                 </div>
                 <div className="b-wide-content">
-                  <h4>{f4.title}</h4>
+                  <h3>{f4.title}</h3>
                   <p>{f4.text}</p>
                 </div>
               </>
@@ -523,11 +529,11 @@ export function DishMenu({
           {items.map((d) => (
             <StaggerItem key={d.title} className="dish">
               <div className="ph">
-                <img src={d.image} alt={d.title} loading="lazy" />
+                <img src={d.image} alt={`${d.title} at Trattorias Restaurant, Varkala Cliff`} loading="lazy" />
               </div>
               <div className="meta">
                 <div>
-                  <h4>{d.title}</h4>
+                  <h3>{d.title}</h3>
                   {d.text && <small>{d.text}</small>}
                 </div>
                 {d.price && <span className="pr">{d.price}</span>}
@@ -598,7 +604,7 @@ export function Process({ eyebrow, title, image, steps }: { eyebrow?: string; ti
                   <img src={image} alt="" loading="lazy" />
                 </div>
                 <div className="step-body">
-                  <h4>{st.title}</h4>
+                  <h3>{st.title}</h3>
                   <AnimatePresence initial={false}>
                     {on && (
                       <motion.p
@@ -666,7 +672,7 @@ export function Gallery({ eyebrow, title, sub, tiles, marquee }: { eyebrow?: str
       </div>
       {marquee && (
         <div style={{ marginTop: 60 }}>
-          <Marquee images={marquee.map((m) => ({ src: m, alt: "Trattorias Varkala" }))} />
+          <Marquee images={marquee.map((m) => ({ src: m, alt: altFromSrc(m) }))} />
         </div>
       )}
 
@@ -737,7 +743,7 @@ export function Gallery({ eyebrow, title, sub, tiles, marquee }: { eyebrow?: str
 export function MarqueeBand({ images }: { images: string[] }) {
   return (
     <section className="section" style={{ paddingTop: 70, paddingBottom: 40 }}>
-      <Marquee images={images.map((m) => ({ src: m, alt: "Trattorias Varkala" }))} />
+      <Marquee images={images.map((m) => ({ src: m, alt: altFromSrc(m) }))} />
     </section>
   );
 }
@@ -816,7 +822,7 @@ export function Amenities({ eyebrow, title, sub, groups, wa }: { wa?: Wa; eyebro
                     </span>
                     <span className="amen-idx">{String(i + 1).padStart(2, "0")}</span>
                   </div>
-                  <h4>{g.title}</h4>
+                  <h3>{g.title}</h3>
                   <ul>
                     {g.items.map((it) => (
                       <li key={it}>
@@ -1020,7 +1026,7 @@ export function Ratings({ eyebrow, title, sub, scores, chipsTitle, chips }: { ey
               </Reveal>
             )}
             <Reveal delay={0.3} y={20}>
-              <h4 className="rev-points-title">{chipsTitle}</h4>
+              <h3 className="rev-points-title">{chipsTitle}</h3>
               <ul className="rev-points">
                 {chips.map((t) => (
                   <li key={t}>

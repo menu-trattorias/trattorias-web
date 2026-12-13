@@ -135,10 +135,11 @@ export function Footer({ phone = site.phone }: { phone?: string }) {
           <div>
             <h5>Explore</h5>
             <ul>
-              <li><Link href="/restaurant/#menu">Menu</Link></li>
-              <li><Link href="/holiday-home/#rooms">Rooms</Link></li>
-              <li><Link href="/tranquil/#rooms">Tranquil Rooms</Link></li>
-              <li><Link href="/#gallery">Gallery</Link></li>
+              <li><Link href="/best-stays-in-varkala/">Best Stays in Varkala</Link></li>
+              <li><Link href="/budget-stays-in-varkala/">Budget Stays in Varkala</Link></li>
+              <li><Link href="/restaurant/#menu">Cliff Restaurant &amp; Menu</Link></li>
+              <li><Link href="/holiday-home/#rooms">Homestay Rooms</Link></li>
+              <li><Link href="/tranquil/#rooms">Pool Stay Rooms</Link></li>
             </ul>
           </div>
           <div>

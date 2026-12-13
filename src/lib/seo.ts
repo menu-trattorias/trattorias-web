@@ -6,11 +6,22 @@ export const orgId = `${site.url}/#organization`;
 export const businessId = (b: BrandPage) => `${site.url}${b.path}#business`;
 
 const schemaType = {
-  tranquil: "BedAndBreakfast",
-  restaurant: "Restaurant",
+  tranquil: ["BedAndBreakfast", "LodgingBusiness"],
+  restaurant: ["Restaurant", "BarOrPub"],
   holiday: "LodgingBusiness",
   home: "Organization",
 } as const;
+
+const priceRangeByTheme = {
+  tranquil: "₹₹",
+  restaurant: "₹₹",
+  holiday: "₹",
+} as const;
+
+const ratingByTheme: Partial<Record<BrandPage["theme"], { ratingValue: number; ratingCount: number }>> = {
+  restaurant: { ratingValue: 4.0, ratingCount: 1100 },
+  holiday: { ratingValue: 4.2, ratingCount: 55 },
+};
 
 /** Site-wide nodes: the Trattorias group + the website. Rendered once in the root layout. */
 export function siteGraph() {
@@ -27,7 +38,7 @@ export function siteGraph() {
         image: `${site.url}/images/og/home.jpg`,
         telephone: site.phone,
         description:
-          "Trattorias is a Varkala, Kerala hospitality group: a cliff-top restaurant on North End Cliff, Trattorias Holiday Homes near North Cliff and Trattorias Tranquil near Odayam Beach.",
+          "Trattorias is a Varkala, Kerala hospitality group: a sea-view cliff restaurant & restobar on North End Cliff, Trattorias Holiday Homes near North Cliff and Trattorias Tranquil pool stay near Odayam Beach.",
         address: { "@type": "PostalAddress", addressLocality: "Varkala", addressRegion: "Kerala", addressCountry: "IN" },
         areaServed: "Varkala, Kerala, India",
         contactPoint: [
@@ -49,11 +60,13 @@ export function siteGraph() {
   };
 }
 
-/** One business (Restaurant / BedAndBreakfast / LodgingBusiness) with all confirmed facts. */
+/** One business (Restaurant+BarOrPub / BedAndBreakfast+LodgingBusiness / LodgingBusiness) with all confirmed facts. */
 export function businessSchema(b: BrandPage) {
   const s = b.schema;
   const isRestaurant = b.theme === "restaurant";
   const images = [...new Set([...b.hero.slides, ...b.gallery.tiles.slice(0, 5).map((t) => t.src)])].map(abs);
+  const priceRange = priceRangeByTheme[b.theme as keyof typeof priceRangeByTheme];
+  const rating = ratingByTheme[b.theme];
   return {
     "@type": schemaType[b.theme],
     "@id": businessId(b),
@@ -62,6 +75,15 @@ export function businessSchema(b: BrandPage) {
     url: abs(b.path),
     image: images,
     telephone: b.phone ?? site.phone,
+    ...(priceRange && { priceRange }),
+    ...(rating && {
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: rating.ratingValue,
+        bestRating: 5,
+        ratingCount: rating.ratingCount,
+      },
+    }),
     address: {
       "@type": "PostalAddress",
       streetAddress: b.address,
@@ -87,6 +109,13 @@ export function businessSchema(b: BrandPage) {
         closes: s.hours.close,
       },
     }),
+    potentialAction: {
+      "@type": "ReserveAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: abs(b.path),
+      },
+    },
     ...(isRestaurant && {
       servesCuisine: ["Italian", "Tibetan", "Thai", "Pan-Asian", "Japanese", "Continental", "Kerala seafood", "Indian"],
       acceptsReservations: true,
