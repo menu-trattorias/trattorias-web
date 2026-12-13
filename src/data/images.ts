@@ -1,10 +1,7 @@
 /**
- * Images for Trattorias web pages.
- * Real photos placed in /public/images/tranquil and /public/images/restaurant.
+ * Authentic property and coastal photos for Trattorias web pages
+ * stored in /public/images/tranquil, /public/images/restaurant, and /public/images/holiday.
  */
-const u = (id: string, w = 1600) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
-
 export const img = {
   // Varkala / coast (Authentic property & coastal photos)
   beach: "/images/holiday/sunset-tropical-curving-beach.webp",
@@ -14,7 +11,6 @@ export const img = {
   sunset: "/images/holiday/sunset-tropical-curving-beach.webp",
   coast: "/images/restaurant/varkala-beach-coastline-view.webp",
   ocean: "/images/restaurant/panoramic-sea-view-balcony.webp",
-  backwaters: u("1593693397690-362cb9666fc2"),
   palms: "/images/tranquil/tropical-garden-pathway.webp",
   landscape: "/images/restaurant/varkala-beach-coastline-view.webp",
   travel: "/images/holiday/building-exterior-daytime.webp",
@@ -45,15 +41,7 @@ export const img = {
   tranquilPoolAerial: "/images/tranquil/swimming-pool-aerial-view.webp",
   tranquilGardenPath: "/images/tranquil/tropical-garden-pathway.webp",
   tranquilPatioDusk: "/images/tranquil/verandah-patio-twilight.webp",
-  yoga: u("1506126613408-eca07ce68773"),
-  yoga2: u("1545389336-cf090694435e"),
-  spa: u("1544161515-4ab6ce6db874"),
-  spa2: u("1540555700478-4be289fbecef"),
-  stones: u("1600334089648-b0d9d3028eb2"),
   pool: "/images/tranquil/outdoor-swimming-pool.webp",
-  resort: u("1520250497591-112f2f40a3f4"),
-  resort2: u("1571896349842-33c89424de2d"),
-  resort3: u("1499793983690-e29da59ef1c2"),
 
   // Restaurant (Real photos from /public/images/restaurant)
   restaurantHero: "/images/restaurant/restaurant-hero.webp",
@@ -108,13 +96,6 @@ export const img = {
   tableSet: "/images/restaurant/romantic-cliff-table-twilight.webp",
   breakfast: "/images/restaurant/continental-breakfast-coffee.webp",
 
-  // Remaining menu dish placeholders (awaiting specific food photos)
-  pasta: u("1621996346565-e3dbc646d9a9", 900),
-  bowl: u("1546069901-ba9599a7e63c", 900),
-  coffee: u("1495474472287-4d71bcdd2085", 900),
-  breakfast2: u("1525351484163-7529414344d8", 900),
-  dessert: u("1578683010236-d716f9a3f461", 900),
-
   // Holiday Home (Real photos from /public/images/holiday)
   holidayHero: "/images/holiday/holiday-hero.webp",
   holidayTwilightCourtyard: "/images/holiday/twilight-courtyard-pavilion_converted.webp",
@@ -143,19 +124,8 @@ export const img = {
   room3: "/images/holiday/green-bedroom-garden-windows_converted.webp",
   courtyard: "/images/holiday/building-exterior-daytime.webp",
   living: "/images/holiday/purple-bedroom-wardrobe-door_converted.webp",
-  hotelPool: u("1566073771259-6a8506099945"),
-  villa: u("1613490493576-7fde63acd811"),
   house: "/images/holiday/building-exterior-daytime.webp",
   house2: "/images/holiday/evening-courtyard-gazebo-lounge.webp",
   living2: "/images/holiday/room-tv-console-wall-decor.webp",
-  friends: u("1528605248644-14dd04022da1"),
-  bike: u("1529417305485-480f579e7578"),
-  kayak: u("1586375300773-8384e3e4916f"),
   bath: "/images/holiday/marble-tiled-bathroom-interior.webp",
-
-  // People / avatars
-  a1: u("1544005313-94ddf0286df2", 120),
-  a2: u("1500648767791-00dcc994a43e", 120),
-  a3: u("1438761681033-6461ffad8d80", 120),
-  a4: u("1507003211169-0a1dd7228f2d", 120),
 };

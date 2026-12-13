@@ -28,6 +28,19 @@ export const mapsLink = (query: string) => `https://www.google.com/maps/search/?
 export const whatsapp = (p: string) => `https://wa.me/${p.replace(/[^\d]/g, "")}`;
 /** WhatsApp link with a prefilled enquiry message. */
 export const waLink = (p: string, text: string) => `${whatsapp(p)}?text=${encodeURIComponent(text)}`;
+/** Append clean referral UTM tags to outbound links (do not use on schema.sameAs). */
+export const withUtm = (href: string, campaign: string, content?: string) => {
+  try {
+    const u = new URL(href);
+    u.searchParams.set("utm_source", "trattorias.in");
+    u.searchParams.set("utm_medium", "referral");
+    u.searchParams.set("utm_campaign", campaign);
+    if (content) u.searchParams.set("utm_content", content);
+    return u.toString();
+  } catch {
+    return href;
+  }
+};
 
 export type Theme = "home" | "tranquil" | "restaurant" | "holiday";
 

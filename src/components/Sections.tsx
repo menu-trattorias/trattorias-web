@@ -5,10 +5,18 @@ import { AnimatePresence, motion, useInView, useScroll, useTransform, type Motio
 import { useEffect, useRef, useState } from "react";
 import { Icon, type IconName } from "./Icon";
 import { Counter, Marquee, Parallax, Reveal, SplitText, Stagger, StaggerItem } from "./motion";
-import { tel, whatsapp, type AmenityGroup, type Card, type Feature, type Score, type Tile } from "@/data/content";
+import { tel, whatsapp, withUtm, type AmenityGroup, type Card, type Feature, type Score, type Tile } from "@/data/content";
 import { img } from "@/data/images";
 
 const ease = [0.22, 1, 0.36, 1] as const;
+
+function trackCta(action: string, href: string, label?: string) {
+  if (typeof window === "undefined") return;
+  const payload = { event: "trattorias_cta", action, href, label, path: window.location.pathname };
+  const w = window as unknown as { dataLayer?: unknown[] };
+  if (Array.isArray(w.dataLayer)) w.dataLayer.push(payload);
+  window.dispatchEvent(new CustomEvent("trattorias:cta", { detail: payload }));
+}
 
 function altFromSrc(src: string, fallback = "Trattorias Varkala") {
   const file = src.split("/").pop()?.replace(/\.[^.]+$/, "").replace(/_converted$/, "").replace(/[-_]+/g, " ").trim();
@@ -25,13 +33,24 @@ export function Btn({ href, children, variant = "light", icon }: { href: string;
       <Icon name={resolvedIcon} size={16} />
     </span>
   );
-  if (/^(https?:|tel:|mailto:)/.test(href))
+  if (/^(https?:|tel:|mailto:)/.test(href)) {
+    const isWa = href.includes("wa.me");
+    const outHref = href.startsWith("http") && !isWa ? withUtm(href, "cta_button") : href;
+    const action = isPhone ? "phone_call" : isWa ? "whatsapp" : "outbound";
     return (
-      <a href={href} className={`btn btn-${variant}`} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined}>
+      <a
+        href={outHref}
+        className={`btn btn-${variant}`}
+        data-cta={action}
+        onClick={() => trackCta(action, outHref, typeof children === "string" ? children : undefined)}
+        target={href.startsWith("http") ? "_blank" : undefined}
+        rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+      >
         {children}
         {dot}
       </a>
     );
+  }
   return (
     <Link href={href} className={`btn btn-${variant}`}>
       {children}
@@ -70,7 +89,14 @@ export function WhatsAppLogo({ size = 18 }: { size?: number }) {
 /** Green WhatsApp enquiry button. */
 export function WaButton({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <a href={href} className="btn btn-wa" target="_blank" rel="noopener noreferrer">
+    <a
+      href={href}
+      className="btn btn-wa"
+      data-cta="whatsapp"
+      onClick={() => trackCta("whatsapp", href, typeof children === "string" ? children : undefined)}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       {children}
       <span className="btn-dot">
         <WhatsAppLogo size={17} />
@@ -142,6 +168,9 @@ export function Hero({
               exit={{ opacity: 0, transition: { delay: 1.2, duration: 0.01 } }}
               transition={{ opacity: { duration: 1.2 }, scale: { duration: 7, ease: "linear" } }}
               style={{ position: "absolute", inset: 0, objectPosition: imagePosition }}
+              width={1600}
+              height={1000}
+              decoding="async"
               fetchPriority={i === 0 ? "high" : "auto"}
             />
           </AnimatePresence>
@@ -232,23 +261,23 @@ export function HomeHero({
 
         <div className="hh-cards">
           <motion.div className="hh-card hh-photo hh-first" {...up(0.9)}>
-            <img src={cards.dark.src} alt={cards.dark.alt} />
+            <img src={cards.dark.src} alt={cards.dark.alt} width={480} height={640} decoding="async" fetchPriority="high" />
             <Link href={cards.dark.href} className="hh-hit" aria-label={cards.dark.alt} />
           </motion.div>
           <motion.div className="hh-card hh-photo hh-a" {...up(1.0)}>
-            <img src={cards.photoA.src} alt={cards.photoA.alt} />
+            <img src={cards.photoA.src} alt={cards.photoA.alt} width={480} height={540} decoding="async" fetchPriority="high" />
             {cards.photoA.href && <Link href={cards.photoA.href} className="hh-hit" aria-label={cards.photoA.alt} />}
           </motion.div>
           <motion.div className="hh-card hh-photo hh-c" {...up(1.1)}>
-            <img src={cards.note.src} alt={cards.note.alt} />
+            <img src={cards.note.src} alt={cards.note.alt} width={480} height={480} decoding="async" />
             <Link href={cards.note.href} className="hh-hit" aria-label={cards.note.alt} />
           </motion.div>
           <motion.div className="hh-card hh-photo hh-d" {...up(1.2)}>
-            <img src={cards.titled.src} alt={cards.titled.alt} />
+            <img src={cards.titled.src} alt={cards.titled.alt} width={480} height={540} decoding="async" />
             <Link href={cards.titled.href} className="hh-hit" aria-label={cards.titled.alt} />
           </motion.div>
           <motion.div className="hh-card hh-photo hh-b" {...up(1.3)}>
-            <img src={cards.photoB.src} alt={cards.photoB.alt} />
+            <img src={cards.photoB.src} alt={cards.photoB.alt} width={480} height={640} decoding="async" />
             {cards.photoB.href && <Link href={cards.photoB.href} className="hh-hit" aria-label={cards.photoB.alt} />}
           </motion.div>
         </div>
@@ -268,7 +297,7 @@ export function Why({ eyebrow, title, sub, items }: { eyebrow?: string; title: s
             <StaggerItem key={f.title} className="why-card">
               {f.image && (
                 <div className="why-img">
-                  <img src={f.image} alt={`${f.title} — ${f.text}`} loading="lazy" />
+                  <img src={f.image} alt={`${f.title} — ${f.text}`} width={800} height={600} loading="lazy" decoding="async" />
                 </div>
               )}
               <motion.span className="icon-badge" whileHover={{ rotate: 20, scale: 1.1 }}>
@@ -375,7 +404,7 @@ export function Split({
           )}
 
           <Bento p={p} k={k} from={{ x: 0, y: 0, r: 0, s: 0.62 }} start={0.02} className="b-img">
-            <motion.img src={image} alt={`${title.replace(/\*/g, "")} — Trattorias Varkala`} loading="lazy" style={{ scale: imgScale, y: imgY }} />
+            <motion.img src={image} alt={`${title.replace(/\*/g, "")} — Trattorias Varkala`} width={800} height={1000} loading="lazy" decoding="async" style={{ scale: imgScale, y: imgY }} />
             <h2 className="b-cap">{title}</h2>
           </Bento>
 
@@ -465,7 +494,7 @@ export function Showcase({
                 {/^https?:/.test(c.href ?? "") ? (
                   <a href={c.href} target="_blank" rel="noopener noreferrer" className="img-card brand-card" data-brand={c.brand}>
 
-                    <img src={c.image} alt={c.title} loading="lazy" style={c.imagePosition ? { objectPosition: c.imagePosition } : undefined} />
+                    <img src={c.image} alt={c.title} width={600} height={800} loading="lazy" decoding="async" style={c.imagePosition ? { objectPosition: c.imagePosition } : undefined} />
                     <span className="go">
                       <Icon name="ArrowUpRight" />
                     </span>
@@ -479,7 +508,7 @@ export function Showcase({
                 ) : (
                   <Link href={c.href ?? "#contact"} className="img-card brand-card" data-brand={c.brand}>
 
-                    <img src={c.image} alt={c.title} loading="lazy" style={c.imagePosition ? { objectPosition: c.imagePosition } : undefined} />
+                    <img src={c.image} alt={c.title} width={600} height={800} loading="lazy" decoding="async" style={c.imagePosition ? { objectPosition: c.imagePosition } : undefined} />
                     <span className="go">
                       <Icon name="ArrowUpRight" />
                     </span>
@@ -529,7 +558,7 @@ export function DishMenu({
           {items.map((d) => (
             <StaggerItem key={d.title} className="dish">
               <div className="ph">
-                <img src={d.image} alt={`${d.title} at Trattorias Restaurant, Varkala Cliff`} loading="lazy" />
+                <img src={d.image} alt={`${d.title} at Trattorias Restaurant, Varkala Cliff`} width={600} height={600} loading="lazy" decoding="async" />
               </div>
               <div className="meta">
                 <div>
@@ -601,7 +630,7 @@ export function Process({ eyebrow, title, image, steps }: { eyebrow?: string; ti
               >
                 <span className="step-num">{String(i + 1).padStart(2, "0")}.</span>
                 <div className="step-img">
-                  <img src={image} alt="" loading="lazy" />
+                  <img src={image} alt="" width={600} height={900} loading="lazy" decoding="async" />
                 </div>
                 <div className="step-body">
                   <h3>{st.title}</h3>
@@ -660,7 +689,7 @@ export function Gallery({ eyebrow, title, sub, tiles, marquee }: { eyebrow?: str
           {tiles.map((t, i) => (
             <StaggerItem key={t.caption} className={`tile ${t.size ?? ""}`}>
               <button type="button" className="tile-btn" onClick={() => setOpen(i)} aria-label={`View ${t.caption} full size`}>
-                <img src={t.src} alt={t.caption} loading="lazy" />
+                <img src={t.src} alt={t.caption} width={800} height={600} loading="lazy" decoding="async" />
                 <div className="tile-caption">
                   {t.caption}
                   <Icon name="Maximize" size={17} />
@@ -1089,7 +1118,14 @@ export function Book({ eyebrow, title, sub, platforms, phone, whatsapp: wa, plat
                     Call Now
                   </Btn>
                   {wa && (
-                    <a href={whatsapp(wa)} className="btn btn-light" target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={whatsapp(wa)}
+                      className="btn btn-light"
+                      data-cta="whatsapp_direct"
+                      onClick={() => trackCta("whatsapp_direct", whatsapp(wa), "Book WhatsApp")}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       WhatsApp
                       <span className="btn-dot">
                         <WhatsAppLogo size={17} />
@@ -1104,8 +1140,17 @@ export function Book({ eyebrow, title, sub, platforms, phone, whatsapp: wa, plat
               <div className="chips">
                 {platforms.map((p) => {
                   const href = platformLinks?.[p];
-                  return href ? (
-                    <a key={p} href={href} target="_blank" rel="noopener noreferrer" className="chip big chip-link">
+                  const outHref = href ? withUtm(href, "ota_listing", p.toLowerCase().replace(/[^a-z0-9]+/g, "_")) : undefined;
+                  return outHref ? (
+                    <a
+                      key={p}
+                      href={outHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="chip big chip-link"
+                      data-cta="ota_platform"
+                      onClick={() => trackCta("ota_platform", outHref, p)}
+                    >
                       {p}
                     </a>
                   ) : (
@@ -1179,7 +1224,7 @@ export function Cta({
         <Reveal scale={0.95} y={30}>
           <div className="cta">
             <div className="cta-bg">
-              <img src={image} alt="" loading="lazy" />
+              <img src={image} alt="" width={1200} height={800} loading="lazy" decoding="async" />
             </div>
             <motion.span
               className="blob"
@@ -1225,6 +1270,8 @@ export function WhatsAppFab({ href }: { href: string }) {
     <motion.a
       href={href}
       className="wa-fab"
+      data-cta="whatsapp_fab"
+      onClick={() => trackCta("whatsapp_fab", href, "Floating WhatsApp")}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Enquire on WhatsApp"

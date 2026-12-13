@@ -137,7 +137,8 @@ export function Footer({ phone = site.phone }: { phone?: string }) {
             <ul>
               <li><Link href="/best-stays-in-varkala/">Best Stays in Varkala</Link></li>
               <li><Link href="/budget-stays-in-varkala/">Budget Stays in Varkala</Link></li>
-              <li><Link href="/restaurant/#menu">Cliff Restaurant &amp; Menu</Link></li>
+              <li><Link href="/homestay-vs-resort-in-varkala/">Homestay vs Resort</Link></li>
+              <li><Link href="/restaurant/#restobar">Cliff Restaurant &amp; Restobar</Link></li>
               <li><Link href="/holiday-home/#rooms">Homestay Rooms</Link></li>
               <li><Link href="/tranquil/#rooms">Pool Stay Rooms</Link></li>
             </ul>

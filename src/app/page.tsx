@@ -98,6 +98,14 @@ export default function HomePage() {
             brand: "holiday",
           },
           {
+            title: "Homestay vs Resort in Varkala",
+            text: "Deciding between a walkable North Cliff homestay and an Odayam Beach pool stay? Compare both styles side by side.",
+            image: img.tranquilCourtyard,
+            tag: "Comparison Guide",
+            href: "/homestay-vs-resort-in-varkala/",
+            brand: "tranquil",
+          },
+          {
             title: "Restaurant & Restobar on Varkala Cliff",
             text: "Sea-facing sunset terrace, wood-fired pizza, Kerala seafood, sushi, momos and tropical cocktails daily 8 AM–11 PM.",
             image: img.cliffTerraceSunset,

@@ -91,27 +91,55 @@ export function SplitText({
   const Tag = as;
   const lines = text.split("\n");
   let i = 0;
+
+  const tokenize = (line: string) => {
+    const tokens: { word: string; isAccent: boolean }[] = [];
+    const pattern = /(\*{1,2}[^*]+?\*{1,2})([^\s*]*)|\S+/g;
+    let match: RegExpExecArray | null;
+    while ((match = pattern.exec(line)) !== null) {
+      const starred = match[1];
+      const punct = match[2] ?? "";
+      if (starred) {
+        const inner = starred.replace(/^\*+|\*+$/g, "");
+        const words = inner.split(/\s+/).filter(Boolean);
+        words.forEach((w, wi) => {
+          const p = wi === words.length - 1 ? punct : "";
+          tokens.push({ word: w + p, isAccent: true });
+        });
+      } else {
+        tokens.push({ word: match[0], isAccent: false });
+      }
+    }
+    return tokens;
+  };
+
+  if (immediate) {
+    return (
+      <Tag className={className}>
+        {lines.map((line, li) => (
+          <span key={li} style={{ display: "block" }}>
+            {tokenize(line).map(({ word, isAccent }, wi, arr) => (
+              <span key={wi}>
+                {isAccent ? (
+                  <span className="accent-word" style={{ color: "var(--accent)", fontWeight: 700 }}>
+                    {word}
+                  </span>
+                ) : (
+                  word
+                )}
+                {wi < arr.length - 1 ? " " : ""}
+              </span>
+            ))}
+          </span>
+        ))}
+      </Tag>
+    );
+  }
+
   return (
     <Tag className={className} aria-label={text.replace(/\n/g, " ").replace(/\*/g, "")}>
       {lines.map((line, li) => {
-        // Parse words, identifying which words are inside *accent* or **bold** markers (including multi-word phrases)
-        const tokens: { word: string; isAccent: boolean }[] = [];
-        const pattern = /(\*{1,2}[^*]+?\*{1,2})([^\s*]*)|\S+/g;
-        let match: RegExpExecArray | null;
-        while ((match = pattern.exec(line)) !== null) {
-          const starred = match[1];
-          const punct = match[2] ?? "";
-          if (starred) {
-            const inner = starred.replace(/^\*+|\*+$/g, "");
-            const words = inner.split(/\s+/).filter(Boolean);
-            words.forEach((w, wi) => {
-              const p = wi === words.length - 1 ? punct : "";
-              tokens.push({ word: w + p, isAccent: true });
-            });
-          } else {
-            tokens.push({ word: match[0], isAccent: false });
-          }
-        }
+        const tokens = tokenize(line);
 
         return (
           <span key={li} style={{ display: "block" }} aria-hidden>
@@ -123,15 +151,16 @@ export function SplitText({
                   key={wi}
                   style={{ display: "inline-block", overflow: "hidden", verticalAlign: "top", paddingBottom: "0.08em" }}
                   initial="hidden"
-                  {...(immediate ? { animate: "show" } : { whileInView: "show", viewport: { once: true } })}
+                  whileInView="show"
+                  viewport={{ once: true }}
                 >
                   <motion.span
                     style={{ display: "inline-block" }}
                     variants={{
-                      hidden: immediate ? { y: "35%", opacity: 1, rotate: 0 } : { y: "110%", opacity: 0, rotate: 4 },
+                      hidden: { y: "110%", opacity: 0, rotate: 4 },
                       show: { y: "0%", opacity: 1, rotate: 0 },
                     }}
-                    transition={{ duration: immediate ? 0.55 : 0.8, ease, delay: delay + idx * (immediate ? 0.035 : 0.06) }}
+                    transition={{ duration: 0.8, ease, delay: delay + idx * 0.06 }}
                   >
                     {isAccent ? (
                       <span className="accent-word" style={{ color: "var(--accent)", fontWeight: 700 }}>
@@ -216,7 +245,7 @@ export function Marquee({ images, reverse = false }: { images: { src: string; al
       >
         {doubled.map((im, i) => (
           <div className="marquee-item" key={i} aria-hidden={i >= images.length || undefined}>
-            <img src={im.src} alt={i >= images.length ? "" : im.alt} loading="lazy" />
+            <img src={im.src} alt={i >= images.length ? "" : im.alt} width={300} height={380} loading="lazy" decoding="async" />
           </div>
         ))}
       </motion.div>

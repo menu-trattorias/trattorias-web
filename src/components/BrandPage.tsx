@@ -3,6 +3,7 @@ import { PageShell } from "./PageShell";
 import { Amenities, Book, Cta, DishMenu, Gallery, Hero, Nearby, Process, Ratings, Showcase, Split, Stats, Why } from "./Sections";
 import { Faq } from "./Faq";
 import { site, waLink, type BrandPage, type Theme } from "@/data/content";
+import { img } from "@/data/images";
 import { breadcrumbSchema, businessId, businessSchema, faqSchema, graph } from "@/lib/seo";
 
 /** Small label under the logo in the navbar on each property page. */
@@ -73,15 +74,50 @@ export function BrandPageView({ b }: { b: BrandPage }) {
       <Split {...b.split} wa={enquire("Enquire on WhatsApp", isStay ? "your rooms" : "the restaurant")} />
 
       {b.theme === "restaurant" ? (
-        <DishMenu
-          {...b.showcase}
-          cta={
-            b.showcase.cta ?? {
-              label: "View Digital Menu",
-              href: "https://trattorias.pages.dev/",
+        <>
+          <DishMenu
+            {...b.showcase}
+            cta={
+              b.showcase.cta ?? {
+                label: "View Digital Menu",
+                href: "https://trattorias.pages.dev/",
+              }
             }
-          }
-        />
+          />
+          <Showcase
+            id="restobar"
+            eyebrow="Sunset restobar & cocktail bar"
+            title="Drinks & *Restobar* on Varkala Cliff"
+            sub="Looking for a cliffside restobar near North Cliff and Black Beach? Settle into our sea-facing terrace for golden-hour cocktails, coolers and evening platters until 11:00 PM."
+            items={[
+              {
+                title: "Sunset Cliff Terrace",
+                text: "Open-air sea-facing balcony and covered lounge booths on North End Cliff overlooking the Arabian Sea.",
+                image: img.cliffTerraceSunset,
+                tag: "8 AM – 11 PM",
+                href: waLink(b.whatsapp, "Hello! I'd like to reserve a sunset terrace table at Trattorias Restaurant."),
+                brand: "restaurant",
+              },
+              {
+                title: "Cocktails, Coolers & Bar",
+                text: "Tropical cocktails, fresh juices, chilled lime sodas, artisanal coffee and smoothies poured by the sea.",
+                image: img.cocktails,
+                tag: "Cocktail Bar",
+                href: waLink(b.whatsapp, "Hello! I'd like to ask about drinks and cocktail bar seating at Trattorias Restaurant."),
+                brand: "restaurant",
+              },
+              {
+                title: "Evening Tandoori & Small Plates",
+                text: "Pair evening drinks with tandoori platters, wood-fired pizzas, sushi maki rolls and Tibetan steamed momos.",
+                image: img.tandooriDinner,
+                tag: "Evening Dining",
+                href: waLink(b.whatsapp, "Hello! I'd like to book an evening dinner table at Trattorias Restaurant."),
+                brand: "restaurant",
+              },
+            ]}
+            wa={enquire("Reserve a Sunset Table on WhatsApp", "a sunset restobar table")}
+          />
+        </>
       ) : (
         <Showcase
           {...b.showcase}

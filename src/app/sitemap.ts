@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/holiday-home/",
     "/best-stays-in-varkala/",
     "/budget-stays-in-varkala/",
+    "/homestay-vs-resort-in-varkala/",
     "/contact/",
   ].map((p) => ({
     url: site.url + p,
